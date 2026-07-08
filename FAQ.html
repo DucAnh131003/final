@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IvyEdu - Câu hỏi thường gặp</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="css/header.css" />
+    <link rel="stylesheet" href="css/footer.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f5f7fa;
+        }
+
+        /* ============================================= */
+        /* ===== HEADER ===== */
+        /* ============================================= */
+        .header {
+            background: #fff;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            padding: 0 40px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-text {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo-text .blue {
+            color: #1A3C6E;
+        }
+
+        .logo-text .red {
+            color: #C8102E;
+        }
+
+        .logo-text .gray {
+            color: #1e293b;
+        }
+
+        .logo-slogan {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            color: #1A3C6E;
+            text-transform: uppercase;
+            padding-left: 12px;
+            border-left: 2px solid #C8102E;
+            line-height: 1.3;
+        }
+
+        .logo-slogan small {
+            display: block;
+            font-weight: 300;
+            font-size: 8px;
+            color: #94a3b8;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 768px) {
+            .logo-text {
+                font-size: 26px;
+            }
+            .logo-slogan {
+                font-size: 8px;
+            }
+            .logo-slogan small {
+                font-size: 7px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo-text {
+                font-size: 22px;
+            }
+            .logo-slogan {
+                display: none;
+            }
+        }
+
+        .nav-main {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav-main > li {
+            list-style: none;
+            position: relative;
+        }
+
+        .nav-main > li > a {
+            display: block;
+            padding: 8px 16px;
+            text-decoration: none;
+            color: #1e293b;
+            font-weight: 500;
+            font-size: 15px;
+            border-radius: 6px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .nav-main > li > a:hover {
+            background: #eef2f6;
+            color: #1A3C6E;
+        }
+
+        .nav-main > li > a.active {
+            background: #1A3C6E;
+            color: #fff;
+        }
+
+        .nav-main > li > a .arrow {
+            font-size: 11px;
+            margin-left: 4px;
+            color: #94a3b8;
+        }
+
+        .dropdown {
+            position: absolute;
+            top: 42px;
+            left: 0;
+            min-width: 240px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+            padding: 10px 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(6px);
+            transition: all 0.25s ease;
+            border: 1px solid #f0f2f5;
+        }
+
+        .nav-main > li:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown li {
+            list-style: none;
+        }
+
+        .dropdown li a {
+            display: block;
+            padding: 8px 22px;
+            text-decoration: none;
+            color: #334155;
+            font-size: 14px;
+            transition: background 0.15s, color 0.15s;
+        }
+
+        .dropdown li a:hover {
+            background: #f1f5f9;
+            color: #1A3C6E;
+        }
+
+        .dropdown .group-title {
+            font-weight: 600;
+            color: #0f172a;
+            padding: 8px 22px 4px;
+            font-size: 13px;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            color: #64748b;
+        }
+
+        .dropdown .divider {
+            height: 1px;
+            background: #e9edf2;
+            margin: 6px 16px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-actions a {
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            padding: 8px 20px;
+            border-radius: 30px;
+            transition: all 0.2s;
+        }
+
+        .btn-login {
+            color: #1A3C6E;
+            background: transparent;
+            border: 1.5px solid #dce1e8;
+        }
+
+        .btn-login:hover {
+            background: #f1f5f9;
+            border-color: #b0bccb;
+        }
+
+        .btn-register {
+            color: #fff;
+            background: #1A3C6E;
+            border: 1.5px solid #1A3C6E;
+        }
+
+        .btn-register:hover {
+            background: #0F2B4F;
+            border-color: #0F2B4F;
+        }
+
+        @media (max-width: 1024px) {
+            .header {
+                padding: 0 20px;
+            }
+            .nav-main > li > a {
+                padding: 6px 12px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-inner {
+                flex-wrap: wrap;
+                height: auto;
+                padding: 14px 0;
+                gap: 12px;
+            }
+            .nav-main {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 4px;
+                width: 100%;
+                order: 3;
+                border-top: 1px solid #ecf0f4;
+                padding-top: 12px;
+            }
+            .nav-main > li > a {
+                font-size: 13px;
+                padding: 6px 10px;
+            }
+            .header-actions {
+                gap: 6px;
+            }
+            .header-actions a {
+                padding: 6px 14px;
+                font-size: 13px;
+            }
+            .dropdown {
+                min-width: 180px;
+                left: -10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 0 12px;
+            }
+            .nav-main > li > a {
+                font-size: 12px;
+                padding: 4px 8px;
+            }
+            .header-actions a {
+                font-size: 12px;
+                padding: 4px 12px;
+            }
+        }
+
+        /* ============================================= */
+        /* ===== BANNER ===== */
+        /* ============================================= */
+        .page-banner {
+            background: linear-gradient(135deg, #1A3C6E, #0f2b4f);
+            padding: 60px 40px;
+            text-align: center;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(200, 16, 46, 0.1);
+            border-radius: 50%;
+        }
+
+        .page-banner::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 300px;
+            height: 300px;
+            background: rgba(200, 16, 46, 0.08);
+            border-radius: 50%;
+        }
+
+        .page-banner h1 {
+            font-size: 44px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-banner h1 .highlight {
+            color: #C8102E;
+        }
+
+        .page-banner p {
+            font-size: 18px;
+            opacity: 0.8;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============================================= */
+        /* ===== FAQ SECTION ===== */
+        /* ============================================= */
+        .faq-section {
+            padding: 60px 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-category {
+            margin-bottom: 40px;
+        }
+
+        .faq-category .cat-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1A3C6E;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #C8102E;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .faq-category .cat-title i {
+            color: #C8102E;
+            font-size: 20px;
+        }
+
+        .faq-item {
+            background: #fff;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border: 1px solid #e9edf4;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            border-color: #C8102E;
+        }
+
+        .faq-question {
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .faq-question:hover {
+            background: #f8faff;
+        }
+
+        .faq-question .q-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1A3C6E;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .faq-question .q-text .q-icon {
+            color: #C8102E;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .faq-question .toggle-icon {
+            font-size: 18px;
+            color: #94a3b8;
+            transition: all 0.3s ease;
+            min-width: 24px;
+            text-align: center;
+        }
+
+        .faq-item.active .faq-question .toggle-icon {
+            transform: rotate(180deg);
+            color: #C8102E;
+        }
+
+        .faq-item.active .faq-question {
+            background: #f8faff;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            padding: 0 24px;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            padding: 0 24px 20px;
+        }
+
+        .faq-answer p {
+            font-size: 15px;
+            color: #475569;
+            line-height: 1.8;
+        }
+
+        .faq-answer ul {
+            padding-left: 20px;
+            margin-top: 6px;
+        }
+
+        .faq-answer ul li {
+            font-size: 15px;
+            color: #475569;
+            line-height: 1.8;
+            list-style: disc;
+        }
+
+        /* ===== SEARCH FAQ ===== */
+        .faq-search {
+            max-width: 600px;
+            margin: 0 auto 50px;
+            position: relative;
+        }
+
+        .faq-search input {
+            width: 100%;
+            padding: 16px 56px 16px 24px;
+            border-radius: 50px;
+            border: 2px solid #e9edf4;
+            font-size: 16px;
+            color: #1e293b;
+            outline: none;
+            background: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .faq-search input:focus {
+            border-color: #1A3C6E;
+            box-shadow: 0 0 0 4px rgba(26, 60, 110, 0.08);
+        }
+
+        .faq-search input::placeholder {
+            color: #94a3b8;
+        }
+
+        .faq-search .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 18px;
+        }
+
+        /* ===== NO RESULT ===== */
+        .no-result {
+            text-align: center;
+            padding: 40px 0;
+            display: none;
+        }
+
+        .no-result.show {
+            display: block;
+        }
+
+        .no-result i {
+            font-size: 48px;
+            color: #C8102E;
+            margin-bottom: 12px;
+        }
+
+        .no-result h3 {
+            font-size: 20px;
+            color: #1A3C6E;
+        }
+
+        .no-result p {
+            color: #94a3b8;
+        }
+
+        /* ============================================= */
+        /* ===== FOOTER ===== */
+        /* ============================================= */
+    </style>
+</head>
+<body>
+
+    <!-- ========================================== -->
+    <!-- ===== HEADER ===== -->
+    <!-- ========================================== -->
+    <header id="ivyedu-header">
+        <div class="header-container">
+            <!-- LOGO -->
+            <a href="index.html" class="logo">
+                <!-- 👇 THAY link ảnh tại đây -->
+                <img src="images/logocongty.webp" alt="IvyEdu Logo" />
+                <span class="logo-text">
+                    <span class="main">
+                        <span class="red">Ivy</span><span class="blue">Edu</span>
+                    </span>
+                    <span class="sub">Giáo dục hiện đại</span>
+                </span>
+            </a>
+
+            <!-- NAVIGATION -->
+            <ul class="nav-menu" id="navMenu">
+                <!-- Về IvyEdu -->
+                <li>
+                    <a href="about.html">
+                        Về IvyEdu
+                        <span class="arrow">▾</span>
+                    </a>
+                    <ul class="dropdown">
+                        <li><a href="about.html#vision-mission"><span class="icon">👁️</span> Tầm nhìn - Sứ mệnh</a></li>
+                        <li><a href="about.html#values"><span class="icon">💎</span> Giá trị cốt lõi</a></li>
+                        <li><a href="about.html#milestones"><span class="icon">📈</span> Cột mốc phát triển</a></li>
+                        <li><a href="about.html#team"><span class="icon">👥</span> Đội ngũ nhân sự</a></li>
+                    </ul>
+                </li>
+
+                <!-- Sản phẩm -->
+                <li>
+                    <a href="Course.html">
+                        Sản phẩm
+                        <span class="arrow">▾</span>
+                        <span class="badge-hot">Hot</span>
+                    </a>
+                    <ul class="dropdown">
+                        <li><a href="Course.html"><span class="icon">🏫</span> Trung tâm ngoại ngữ IVYPrep</a></li>
+                        <li><a href="#"><span class="icon">🤝</span> IVYBUDDY</a></li>
+                        <li><a href="#"><span class="icon">🌐</span> IVYHUB</a></li>
+                    </ul>
+                </li>
+
+                <!-- Giải pháp (Mega Dropdown) -->
+                <li>
+                    <a href="#">
+                        Giải pháp
+                        <span class="arrow">▾</span>
+                    </a>
+                    <ul class="dropdown mega-dropdown">
+                        <div class="mega-grid">
+                            <div class="mega-col">
+                                <span class="col-title">B2C – Cá nhân</span>
+                                <a href="Course.html"> Các khóa học hiện có</a>
+                            </div>
+                            <div class="mega-col">
+                                <span class="col-title">B2B – Doanh nghiệp</span>
+                                <a href="solution.html">🏢 Giới thiệu giải pháp</a>
+                                <a href="solution.html">👨‍🏫 Đào tạo nhân sự</a>
+                                <a href="solution.html">📊 Báo giá</a>
+                            </div>
+                            <div class="mega-col" style="grid-column: 1 / -1;">
+                                <span class="col-title">B2B2C – Đối tác / Affiliate</span>
+                                <a href="affiliate .html">🤝 Giới thiệu đối tác</a>
+                                <a href="affiliate .html">🔗 Affiliate</a>
+                                <a href="affiliate .html#commission">💰 Chính sách hoa hồng</a>
+                            </div>
+                        </div>
+                    </ul>
+                </li>
+
+                <!-- ==========================================
+                TIN TỨC (Mới thêm)
+                ========================================== -->
+                <li>
+                    <a href="#">
+                        Tin tức
+                        <span class="arrow">▾</span>
+                        <span class="badge-new">Mới</span>
+                    </a>
+                    <ul class="dropdown">
+                        <li><a href="Blog/blog.html"><span class="icon">📰</span> Tin tức nổi bật</a></li>
+                        <li><a href="Blog/blog.html"><span class="icon">🎓</span> Sự kiện học thuật</a></li>
+                        <li><a href="Blog/blog.html"><span class="icon">🏆</span> Thành tích học viên</a></li>
+                        <li><a href="Blog/blog.html"><span class="icon">📢</span> Thông báo tuyển sinh</a></li>
+                        <li><a href="Blog/blog.html"><span class="icon">📝</span> Blog - Chia sẻ kiến thức</a></li>
+                    </ul>
+                </li>
+
+                <!-- ==========================================
+                FAQ (Mới thêm)
+                ========================================== -->
+                <li>
+                    <a href="FAQ.html">
+                        FAQ
+                        <span class="arrow">▾</span>
+                    </a>
+            
+                </li>
+
+                <li>
+                    <a href="contact/contact.html">
+                        CONTACT
+                        <span class="arrow">▾</span>
+                    </a>
+            
+                </li>
+
+                <!-- Tuyển dụng (có sub dropdown) -->
+                <li>
+                    <a href="#">
+                        Tuyển dụng
+                        <span class="arrow">▾</span>
+                    </a>
+                    <ul class="dropdown">
+                        <li class="has-sub">
+                            <a href="recruitment/recruitment.html">📋 Đăng ký ứng tuyển</a>
+                            <ul class="sub-dropdown">
+                                <li><a href="recruitment/recruitment.html">👨‍🏫 Làm giáo viên</a></li>
+                                <li><a href="recruitment/recruitment.html">👩‍🏫 Làm cộng tác viên giảng dạy</a></li>
+                                <li><a href="recruitment/recruitment.html">💼 Làm nhân viên parttime</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+
+            <!-- ACTIONS -->
+            <div class="header-actions">
+                <a href="index.html#tuvan" class="btn-consult">
+                    <span>📋</span>
+                    <span class="btn-text">Đăng ký tư vấn</span>
+                </a>
+                <!-- Hamburger -->
+                <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- ===== BANNER ===== -->
+    <!-- ========================================== -->
+    <section class="page-banner">
+        <h1>Câu hỏi <span class="highlight">Thường gặp</span></h1>
+        <p>Những thắc mắc phổ biến của học viên và phụ huynh về IvyEdu</p>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- ===== FAQ CONTENT ===== -->
+    <!-- ========================================== -->
+    <section class="faq-section">
+
+        <!-- Search -->
+        <div class="faq-search">
+            <input type="text" id="faqSearch" placeholder="🔍 Tìm kiếm câu hỏi..." />
+            <span class="search-icon"><i class="fas fa-search"></i></span>
+        </div>
+
+        <!-- ===== DANH MỤC 1: VỀ KHÓA HỌC ===== -->
+        <div class="faq-category">
+            <div class="cat-title">
+                <i class="fas fa-graduation-cap"></i> Về khóa học
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span class="q-text"><span class="q-icon">Q:</span> IvyEdu có những khóa học nào?</span>
+                    <span class="toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                    <p>IvyEdu cung cấp đa dạng các khóa học:</p>
+                    <ul>
+                        <li><strong>Anh ngữ Vận dụng</strong> - Phát triển 4 kỹ năng Nghe-Nói-Đọc-Viết</li>
+                        <li><strong>Test Prep - IELTS</strong> - Luyện thi chứng chỉ quốc tế</li>
+                        <li><strong>Phát triển dự án cá nhân</strong> - Rèn luyện kỹ năng thuyết trình và lãnh đạo</li>
+                        <li><strong>Khóa đại học hệ</strong> - Đào tạo chuyên sâu cho sinh viên</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span class="q-text"><span class="q-icon">Q:</span> Học phí các khóa học như thế nào?</span>
+                    <span class="toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                    <p>Học phí dao động từ <strong>2.900.000đ - 4.800.000đ</strong> tùy theo khóa học. IvyEdu thường xuyên có các chương trình ưu đãi và học bổng cho học viên đăng ký sớm hoặc theo nhóm. Liên hệ hotline <strong>1900 1234</strong> để được tư vấn cụ thể.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span class="q-text"><span class="q-icon">Q:</span> Lịch học được sắp xếp như thế nào?</span>
+                    <span class="toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                    <p>IvyEdu có các khung giờ linh hoạt để học viên lựa chọn:</p>
+                    <ul>
+                        <li><strong>Buổi sáng:</strong> 8:00 - 11:30</li>
+                        <li><strong>Buổi chiều:</strong> 13:30 - 17:00</li>
+                        <li><strong>Buổi tối:</strong> 18:00 - 21:30</li>
+                        <li><strong>Cuối tuần:</strong> Thứ 7 và Chủ nhật</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span class="q-text"><span class="q-icon">Q:</span> Có lớp học thử không?</span>
+                    <span class="toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                    <p>Có! IvyEdu có chương trình <strong>học thử miễn phí</strong> cho tất cả các khóa học. Bạn có thể đăng ký học thử để trải nghiệm phương pháp giảng dạy và môi trường học tập trước khi quyết định đăng ký chính thức.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== DANH MỤC 2: VỀ ĐĂNG KÝ ===== -->
+        <div class="faq-category">
+            <div class="cat-title">
+                <i class="fas fa-clipboard-list"></i> Về đăng ký
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span class="q-text"><span class="q-icon">Q:</span> Làm thế nào để đăng ký khóa học?</span>
+                    <span class="toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                    <p>Bạn có thể đăng ký khóa học theo các cách sau:</p>
+                    <ul>
+                        <li><strong>Online:</strong> Điền form đăng ký trên website</li>
+                        <li><strong>Hotline:</strong> Gọi <strong>1900 1234</strong> để được tư vấn và đăng ký</li>
+                        <li><strong>Trực tiếp:</strong> Đến văn phòng IvyEdu tại 123 Đường Nguyễn Văn Linh, Quận 7, TP.HCM</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span class="q-text"><span class="q-icon">Q:</span> Thủ tục nhập học cần những gì?</span>
+                    <span class="toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                    <p>Hồ sơ nhập học bao gồm:</p>
+                    <ul>
+                        <li>Phiếu đăng ký học (cấp tại IvyEdu)</li>
+                        <li>Bản sao CMND/CCCD của học viên (hoặc phụ huynh)</li>
+                        <li>2 ảnh 3x4</li>
+                        <li>Bảng điểm/Bằng cấp (nếu có)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span class="q-text"><span class="q-icon">Q:</span> IvyEdu có hỗ trợ học bổng không?</span>
+                    <span class="toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                    <p>Có! IvyEdu có chương trình <strong>học bổng</strong> dành cho:</p>
+                    <ul>
+                        <li>Học viên có thành tích học tập xuất sắc</li>
+                        <li>Học viên có hoàn cảnh khó khăn</li>
+                        <li>Học viên đăng ký theo nhóm</li>
+                        <li>Học viên giới thiệu bạn bè</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== DANH MỤC 3: VỀ PHƯƠNG PHÁP ===== -->
+        <div class="faq-category">
+            <div class="cat-title">
+                <i class="fas fa-lightbulb"></i> Về phương pháp giảng dạy
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span class="q-text"><span class="q-icon">Q:</span> Phương pháp Anh ngữ Liên Môn là gì?</span>
+                    <span class="toggle-icon"><i class="fas fa>-chevron-down"></i></span>
+                </div>
+        </div>
+    </div>
+    </section>
+<footer class="footer">
+  <div class="footer__grid">
+
+    <div class="footer__col">
+      <h4>IvyEdu</h4>
+      <ul>
+        <li><a href="#">Về chúng tôi</a></li>
+        <li><a href="#">Tuyển dụng</a></li>
+        <li><a href="#">Tin tức</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h4>Sản phẩm</h4>
+      <ul>
+        <li><a href="#">Khoá học</a></li>
+        <li><a href="#">Giải pháp giáo dục</a></li>
+        <li><a href="#">Đối tác</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h4>Hỗ trợ</h4>
+      <ul>
+        <li><a href="#">Câu hỏi thường gặp</a></li>
+        <li><a href="#">Chính sách</a></li>
+        <li><a href="#">Điều khoản</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h4>Liên hệ</h4>
+      <ul>
+        <li><a href="#">Hotline</a></li>
+        <li><a href="#">Email</a></li>
+        <li><a href="#">Địa chỉ</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <div class="footer__map-wrap">
+        <iframe
+          class="footer__map"
+          src="https://www.google.com/maps?q=10.7757177,106.6823607&z=16&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Vị trí công ty trên Google Maps">
+        </iframe>
+        <a class="footer__map-link" href="https://maps.app.goo.gl/5dpxp6A7uuXxUA2p8" target="_blank" rel="noopener noreferrer">
+          Mở trong Google Maps ↗
+        </a>
+      </div>
+    </div>
+
+    <div class="footer__col">
+      <h4>Kênh truyền thông</h4>
+      <ul>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Youtube</a></li>
+        <li><a href="#">TikTok</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer__bottom">
+    <p>© 2026 IvyEdu. All rights reserved.</p>
+    <p>Sử dụng nội dung ở trang này và dịch vụ tại IvyEdu có nghĩa là bạn đồng ý với <a href="#">Thỏa thuận sử dụng</a> và <a href="#">Chính sách bảo mật</a> của chúng tôi.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,753 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f5f7fa;
+        }
+
+        /* ====== CHUNG ====== */
+        .section-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 38px;
+            font-weight: 700;
+            color: #1A3C6E;
+            margin-bottom: 12px;
+        }
+
+        .section-title .highlight {
+            color: #F5A623;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 16px;
+            color: #64748b;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        /* ============================================= */
+        /* ===== SECTION 1: 3 KÊNH PHỤC VỤ ===== */
+        /* ============================================= */
+        .channels {
+            background: #fff;
+        }
+
+        .channels-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .channel-card {
+            background: #f8faff;
+            border-radius: 16px;
+            padding: 32px 28px;
+            border: 1px solid #e9edf4;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .channel-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: #1A3C6E;
+            transition: all 0.3s ease;
+        }
+
+        .channel-card:nth-child(2)::before {
+            background: #F5A623;
+        }
+
+        .channel-card:nth-child(3)::before {
+            background: #2ecc71;
+        }
+
+        .channel-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(26, 60, 110, 0.10);
+        }
+
+        .channel-card .icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 16px;
+            color: #fff;
+        }
+
+        .channel-card:nth-child(1) .icon {
+            background: linear-gradient(135deg, #1A3C6E, #2a5a8e);
+        }
+
+        .channel-card:nth-child(2) .icon {
+            background: linear-gradient(135deg, #F5A623, #e09515);
+        }
+
+        .channel-card:nth-child(3) .icon {
+            background: linear-gradient(135deg, #2ecc71, #1ea85a);
+        }
+
+        .channel-card h3 {
+            font-size: 22px;
+            color: #1A3C6E;
+            margin-bottom: 14px;
+        }
+
+        .channel-card ul {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .channel-card ul li {
+            padding: 6px 0;
+            color: #475569;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid #f0f2f6;
+        }
+
+        .channel-card ul li:last-child {
+            border-bottom: none;
+        }
+
+        .channel-card ul li i {
+            color: #F5A623;
+            font-size: 12px;
+        }
+
+        .channel-card .btn-channel {
+            display: inline-block;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            margin-top: 4px;
+        }
+
+        .channel-card:nth-child(1) .btn-channel {
+            background: #1A3C6E;
+            color: #fff;
+        }
+
+        .channel-card:nth-child(1) .btn-channel:hover {
+            background: #0f2b4f;
+            transform: translateX(4px);
+        }
+
+        .channel-card:nth-child(2) .btn-channel {
+            background: #F5A623;
+            color: #1A3C6E;
+        }
+
+        .channel-card:nth-child(2) .btn-channel:hover {
+            background: #e09515;
+            transform: translateX(4px);
+        }
+
+        .channel-card:nth-child(3) .btn-channel {
+            background: #2ecc71;
+            color: #fff;
+        }
+
+        .channel-card:nth-child(3) .btn-channel:hover {
+            background: #1ea85a;
+            transform: translateX(4px);
+        }
+
+        /* ============================================= */
+        /* ===== SECTION 2: QUY TRÌNH TƯ VẤN ===== */
+        /* ============================================= */
+       /* ======================================================
+           RESET & BASE (chỉ áp dụng trong #ivyedu-consult-wrapper)
+           ====================================================== */
+        #ivyedu-consult-wrapper * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        #ivyedu-consult-wrapper {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fa;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+            width: 100%;
+        }
+
+        /* ======================================================
+           CONTAINER CHÍNH
+           ====================================================== */
+        #ivyedu-consult-wrapper .ivy-container {
+            max-width: 1100px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 2.5rem;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0, 20, 50, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative elements */
+        #ivyedu-consult-wrapper .ivy-container::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            background: rgba(220, 38, 38, 0.03);
+            border-radius: 50%;
+        }
+
+        #ivyedu-consult-wrapper .ivy-container::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            left: -80px;
+            width: 250px;
+            height: 250px;
+            background: rgba(37, 99, 235, 0.03);
+            border-radius: 50%;
+        }
+
+        /* ======================================================
+           HEADER
+           ====================================================== */
+        #ivyedu-consult-wrapper .ivy-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        #ivyedu-consult-wrapper .ivy-header .ivy-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.8rem;
+        }
+
+        #ivyedu-consult-wrapper .ivy-header h2 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: #0b1a33;
+            margin-bottom: 0.5rem;
+        }
+
+        #ivyedu-consult-wrapper .ivy-header h2 .highlight-red {
+            color: #dc2626;
+        }
+
+        #ivyedu-consult-wrapper .ivy-header h2 .highlight-blue {
+            color: #2563eb;
+        }
+
+        #ivyedu-consult-wrapper .ivy-header p {
+            color: #5a6e89;
+            font-size: 1.05rem;
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        /* ======================================================
+           LỘ TRÌNH HỌC TẬP CHI TIẾT
+           ====================================================== */
+        #ivyedu-consult-wrapper .ivy-roadmap {
+            margin-bottom: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        #ivyedu-consult-wrapper .ivy-roadmap-title {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        #ivyedu-consult-wrapper .ivy-roadmap-title .ivy-roadmap-icon {
+            font-size: 1.8rem;
+        }
+
+        #ivyedu-consult-wrapper .ivy-roadmap-title h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #0b1a33;
+        }
+
+        #ivyedu-consult-wrapper .ivy-roadmap-title .ivy-roadmap-line {
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(to right, #dc2626, #2563eb);
+            margin-left: 1rem;
+        }
+
+        /* Grid lộ trình */
+        #ivyedu-consult-wrapper .ivy-roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.2rem;
+        }
+
+        #ivyedu-consult-wrapper .ivy-roadmap-card {
+            background: #f9fcff;
+            border-radius: 1.2rem;
+            padding: 1.5rem 1.2rem;
+            border: 2px solid #eef2f7;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        #ivyedu-consult-wrapper .ivy-roadmap-card:hover {
+            border-color: #2563eb;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.08);
+        }
+
+        #ivyedu-consult-wrapper .ivy-roadmap-card.active {
+            border-color: #dc2626;
+            background: #fef2f2;
+            box-shadow: 0 8px 25px rgba(220, 38, 38, 0.1);
+        }
+
+        #ivyedu-consult-wrapper .ivy-roadmap-card .ivy-card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        #ivyedu-consult-wrapper .ivy-roadmap-card .ivy-card-header .ivy-level-icon {
+            font-size: 2rem;
+        }
+
+        #ivyedu-consult-wrapper .ivy-roadmap-card .ivy-card-header .ivy-level-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0b1a33;
+        }
+
+        #ivyedu-consult-wrapper .ivy-roadmap-card .ivy-card-header .ivy-level-tag {
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: #2563eb;
+            background: #eff6ff;
+            padding: 0.1rem 0.7rem;
+            border-radius: 30px;
+            margin-left: auto;
+        }
+
+        #ivyedu-consult-wrapper .ivy-roadmap-card .ivy-card-body {
+            margin-bottom: 0.8rem;
+        }
+
+        #ivyedu-consult-wrapper .ivy-roadmap-card .ivy-card-body .ivy-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            font-size: 0.82rem;
+            color: #1f3147;
+            line-height: 1.4;
+            margin-bottom: 0.3rem;
+        }
+
+        #ivyedu-consult-wrapper .ivy-roadmap-card .ivy-card-body .ivy-detail .ivy-dot {
+            color: #dc2626;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        #ivyedu-consult-wrapper .ivy-roadmap-card .ivy-card-footer {
+            padding-top: 0.8rem;
+            border-top: 1px dashed #eef2f7;
+        }
+
+        #ivyedu-consult-wrapper .ivy-roadmap-card .ivy-card-footer .ivy-duration {
+            font-size: 0.8rem;
+            color: #5a6e89;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        #ivyedu-consult-wrapper .ivy-roadmap-card .ivy-card-footer .ivy-duration .ivy-time {
+            color: #dc2626;
+            font-weight: 700;
+        }
+
+        #ivyedu-consult-wrapper .ivy-roadmap-card .ivy-check-mark {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            color: white;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        #ivyedu-consult-wrapper .ivy-roadmap-card.active .ivy-check-mark {
+            display: flex;
+        }
+
+        /* ======================================================
+           NÚT MỞ FORM
+           ====================================================== */
+        #ivyedu-consult-wrapper .ivy-toggle-wrapper {
+            text-align: center;
+            margin: 1.5rem 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        #ivyedu-consult-wrapper .ivy-btn-toggle {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            border-radius: 3rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(220, 38, 38, 0.25);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        #ivyedu-consult-wrapper .ivy-btn-toggle:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(220, 38, 38, 0.35);
+        }
+
+        #ivyedu-consult-wrapper .ivy-btn-toggle:active {
+            transform: translateY(0);
+        }
+
+        #ivyedu-consult-wrapper .ivy-btn-toggle .ivy-btn-icon {
+            font-size: 1.3rem;
+        }
+
+        /* ======================================================
+           FORM ĐĂNG KÝ (ẩn/hiện)
+           ====================================================== */
+        #ivyedu-consult-wrapper .ivy-step-2 {
+            background: #f9fcff;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            border: 1px solid #eef2f7;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.5s ease,
+                margin 0.5s ease,
+                padding 0.5s ease;
+            margin-top: 0;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        #ivyedu-consult-wrapper .ivy-step-2.show {
+            max-height: 1200px;
+            opacity: 1;
+            margin-top: 2rem;
+            padding: 2rem;
+        }
+
+        @keyframes ivySlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #ivyedu-consult-wrapper .ivy-step-2.show .ivy-form-inner {
+            animation: ivySlideUp 0.5s ease;
+        }
+
+        #ivyedu-consult-wrapper .ivy-step-2 .ivy-form-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        #ivyedu-consult-wrapper .ivy-step-2 .ivy-form-header .ivy-left {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        #ivyedu-consult-wrapper .ivy-step-2 .ivy-form-header .ivy-left .ivy-step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            color: white;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        #ivyedu-consult-wrapper .ivy-step-2 .ivy-form-header h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #0b1a33;
+        }
+
+        #ivyedu-consult-wrapper .ivy-step-2 .ivy-form-header .ivy-selected-level {
+            background: #fef2f2;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            color: #dc2626;
+            font-weight: 600;
+            border: 1px solid #fca5a5;
+        }
+
+        /* ======================================================
+           FORM
+           ====================================================== */
+        #ivyedu-consult-wrapper .ivy-form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        #ivyedu-consult-wrapper .ivy-form-group label {
+            display: block;
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: #1a2b44;
+            margin-bottom: 0.3rem;
+        }
+
+        #ivyedu-consult-wrapper .ivy-form-group label .ivy-required {
+            color: #dc2626;
+            margin-left: 2px;
+        }
+
+        #ivyedu-consult-wrapper .ivy-form-group input,
+        #ivyedu-consult-wrapper .ivy-form-group select,
+        #ivyedu-consult-wrapper .ivy-form-group textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1.5px solid #dce5ef;
+            border-radius: 0.8rem;
+            font-size: 0.95rem;
+            font-family: inherit;
+            background: #ffffff;
+            transition: 0.2s;
+            color: #0b1a33;
+        }
+
+        #ivyedu-consult-wrapper .ivy-form-group input:focus,
+        #ivyedu-consult-wrapper .ivy-form-group select:focus,
+        #ivyedu-consult-wrapper .ivy-form-group textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.06);
+        }
+
+        #ivyedu-consult-wrapper .ivy-form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        #ivyedu-consult-wrapper .ivy-form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* Checkbox */
+        #ivyedu-consult-wrapper .ivy-checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            margin: 0.3rem 0 1.2rem;
+        }
+
+        #ivyedu-consult-wrapper .ivy-checkbox-group input[type="checkbox"] {
+            width: 1.1rem;
+            height: 1.1rem;
+            margin-top: 0.15rem;
+            accent-color: #dc2626;
+            flex-shrink: 0;
+        }
+
+        #ivyedu-consult-wrapper .ivy-checkbox-group label {
+            font-size: 0.92rem;
+            color: #1f3147;
+            font-weight: 400;
+        }
+
+        /* Buttons */
+        #ivyedu-consult-wrapper .ivy-form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        #ivyedu-consult-wrapper .ivy-btn-close-form {
+            background: #eef2f7;
+            color: #1a2b44;
+            border: none;
+            padding: 0.85rem 2rem;
+            border-radius: 0.8rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            flex: 0 0 auto;
+        }
+
+        #ivyedu-consult-wrapper .ivy-btn-close-form:hover {
+            background: #dce5ef;
+        }
+
+        #ivyedu-consult-wrapper .ivy-btn-submit {
+            flex: 1;
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            color: white;
+            border: none;
+            padding: 0.85rem;
+            border-radius: 0.8rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        #ivyedu-consult-wrapper .ivy-btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(220, 38, 38, 0.3);
+        }
+
+        #ivyedu-consult-wrapper .ivy-form-footer {
+            margin-top: 1.2rem;
+            font-size: 0.8rem;
+            color: #8a9bb0;
+            text-align: center;
+            border-top: 1px solid #eef2f7;
+            padding-top: 1.2rem;
+        }
+
+        #ivyedu-consult-wrapper .ivy-form-footer .ivy-brand {
+            color: #dc2626;
+            font-weight: 700;
+        }
+
+        #ivyedu-consult-wrapper .ivy-form-footer .ivy-brand-blue {
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        /* ======================================================
+           RESPONSIVE
+           ====================================================== */
+        @media (max-width: 992px) {
+            #ivyedu-consult-wrapper .ivy-roadmap-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            #ivyedu-consult-wrapper .ivy-container {
+                padding: 1.5rem;
+            }
+            #ivyedu-consult-wrapper .ivy-header h2 {
+                font-size: 1.8rem;
+            }
+            #ivyedu-consult-wrapper .ivy-roadmap-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.8rem;
+            }
+            #ivyedu-consult-wrapper .ivy-form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            #ivyedu-consult-wrapper .ivy-form-actions {
+                flex-direction: column;
+            }
+            #ivyedu-consult-wrapper .ivy-step-2 .ivy-form-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            #ivyedu-consult-wrapper .ivy-btn-toggle {
+                width: 100%;
+                justify-content: center;
+                padding: 1rem;
+            }
+            #ivyedu-consult-wrapper .ivy-roadmap-title .ivy-roadmap-line {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #ivyedu-consult-wrapper .ivy-container {
+                padding: 1rem;
+                border-radius: 1.5rem;
+            }
+            #ivyedu-consult-wrapper .ivy-roadmap-grid {
+                grid-template-columns: 1fr;
+            }
+            #ivyedu-consult-wrapper .ivy-roadmap-card {
+                padding: 1.2rem;
+            }
+            #ivyedu-consult-wrapper .ivy-step-2 {
+                padding: 1.2rem;
+            }
+            #ivyedu-consult-wrapper .ivy-step-2.show {
+                padding: 1.2rem;
+            }
+        }
